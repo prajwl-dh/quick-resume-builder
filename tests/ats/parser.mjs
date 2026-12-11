@@ -65,10 +65,25 @@ function bestItem(items, featureSets) {
   return winner ? winner.text.trim() : null;
 }
 
+/**
+ * pdf.js 4 exposed the resolved font name on `commonObjs`; pdf.js 6 only
+ * exposes an opaque subset id (e.g. `g_d0_f1`). Read the real names from the
+ * PDF's own font dictionaries and map them by their `fNNN` index, which is
+ * the order pdf.js registers the fonts in.
+ */
+function readPdfFontNames(bytes) {
+  const raw = Buffer.from(bytes).toString('latin1');
+  return [...new Set(
+    [...raw.matchAll(/\/FontName\s*\/([^\s/<>[\]]+)/g)].map((match) => match[1])
+  )];
+}
+
 /** Step 1: read pdf.js text items and resolve their real font names. */
 export async function readPdf(file) {
+  const bytes = readFileSync(file);
+  const fontNames = readPdfFontNames(bytes);
   const doc = await getDocument({
-    data: new Uint8Array(readFileSync(file)),
+    data: new Uint8Array(bytes),
     useSystemFonts: true,
   }).promise;
   const items = [];
@@ -80,10 +95,15 @@ export async function readPdf(file) {
       if (!('str' in item)) continue;
       const { str, transform, fontName: loadedFont, ...other } = item;
       let fontName = loadedFont;
-      try {
-        fontName = page.commonObjs.get(loadedFont).name;
-      } catch {
-        // Keep the subset name when the font cannot be resolved.
+      const index = Number(loadedFont?.match(/_f(\d+)$/)?.[1]) - 1;
+      if (index >= 0 && fontNames[index]) {
+        fontName = fontNames[index];
+      } else {
+        try {
+          fontName = page.commonObjs.get(loadedFont).name ?? fontName;
+        } catch {
+          // Keep the subset name when the font cannot be resolved.
+        }
       }
       items.push({
         ...other,
