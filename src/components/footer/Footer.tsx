@@ -1,7 +1,13 @@
 import Logo from '@/components/ui/Logo';
 import Link from 'next/link';
 
-export default function Footer() {
+type SectionKey = 'templates' | 'editor' | 'privacy' | 'questions';
+
+export default function Footer({
+  onNavigate,
+}: {
+  onNavigate: (section: SectionKey) => void;
+}) {
   return (
     <footer className='border-t border-line bg-surface/50'>
       <div className='shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]'>
@@ -24,14 +30,22 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href='/#templates' className='text-ink-soft transition-colors hover:text-ink'>
+              <button
+                type='button'
+                onClick={() => onNavigate('templates')}
+                className='text-left text-ink-soft transition-colors hover:text-ink'
+              >
                 Templates
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href='/#editor' className='text-ink-soft transition-colors hover:text-ink'>
+              <button
+                type='button'
+                onClick={() => onNavigate('editor')}
+                className='text-left text-ink-soft transition-colors hover:text-ink'
+              >
                 The editor
-              </Link>
+              </button>
             </li>
             <li>
               <Link
@@ -50,14 +64,22 @@ export default function Footer() {
           </p>
           <ul className='mt-3 space-y-2'>
             <li>
-              <Link href='/#privacy' className='text-ink-soft transition-colors hover:text-ink'>
+              <button
+                type='button'
+                onClick={() => onNavigate('privacy')}
+                className='text-left text-ink-soft transition-colors hover:text-ink'
+              >
                 How saving works
-              </Link>
+              </button>
             </li>
             <li>
-              <Link href='/#questions' className='text-ink-soft transition-colors hover:text-ink'>
+              <button
+                type='button'
+                onClick={() => onNavigate('questions')}
+                className='text-left text-ink-soft transition-colors hover:text-ink'
+              >
                 Questions
-              </Link>
+              </button>
             </li>
             <li>
               <a
