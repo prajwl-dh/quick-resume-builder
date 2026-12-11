@@ -17,8 +17,10 @@ type SectionKey = (typeof links)[number]['key'];
 
 export default function MarketingNav({
   onNavigate,
+  onScrollTop,
 }: {
   onNavigate: (section: SectionKey) => void;
+  onScrollTop: () => void;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -33,7 +35,7 @@ export default function MarketingNav({
     <>
       <header className='fixed inset-x-0 top-0 z-50 border-b border-line/80 bg-canvas/80 backdrop-blur-xl'>
         <div className='shell flex h-16 items-center justify-between gap-4'>
-          <Logo href='/' />
+          <Logo onClick={onScrollTop} />
 
           <nav aria-label='Main' className='hidden items-center gap-0.5 lg:flex'>
             {links.map((link) => (

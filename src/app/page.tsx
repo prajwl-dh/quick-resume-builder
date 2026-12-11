@@ -46,10 +46,15 @@ const questions = [
 ];
 
 export default function HomePage() {
+  const topRef = useRef<HTMLDivElement>(null);
   const templatesRef = useRef<HTMLElement>(null);
   const editorRef = useRef<HTMLElement>(null);
   const privacyRef = useRef<HTMLElement>(null);
   const questionsRef = useRef<HTMLElement>(null);
+
+  const scrollToTop = () => {
+    topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const scrollToSection = (section: SectionKey) => {
     const refs = {
@@ -62,8 +67,8 @@ export default function HomePage() {
   };
 
   return (
-    <div className='flex min-h-dvh flex-col bg-canvas'>
-      <MarketingNav onNavigate={scrollToSection} />
+    <div ref={topRef} className='flex min-h-dvh flex-col bg-canvas'>
+      <MarketingNav onNavigate={scrollToSection} onScrollTop={scrollToTop} />
 
       <main className='flex-1'>
         <Hero onBrowseTemplates={() => scrollToSection('templates')} />
