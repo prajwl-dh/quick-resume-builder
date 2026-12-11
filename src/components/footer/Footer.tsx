@@ -24,14 +24,14 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <a href='/#templates' className='text-ink-soft transition-colors hover:text-ink'>
+              <Link href='/#templates' className='text-ink-soft transition-colors hover:text-ink'>
                 Templates
-              </a>
+              </Link>
             </li>
             <li>
-              <a href='/#editor' className='text-ink-soft transition-colors hover:text-ink'>
+              <Link href='/#editor' className='text-ink-soft transition-colors hover:text-ink'>
                 The editor
-              </a>
+              </Link>
             </li>
             <li>
               <Link
@@ -50,14 +50,14 @@ export default function Footer() {
           </p>
           <ul className='mt-3 space-y-2'>
             <li>
-              <a href='/#privacy' className='text-ink-soft transition-colors hover:text-ink'>
+              <Link href='/#privacy' className='text-ink-soft transition-colors hover:text-ink'>
                 How saving works
-              </a>
+              </Link>
             </li>
             <li>
-              <a href='/#questions' className='text-ink-soft transition-colors hover:text-ink'>
+              <Link href='/#questions' className='text-ink-soft transition-colors hover:text-ink'>
                 Questions
-              </a>
+              </Link>
             </li>
             <li>
               <a
