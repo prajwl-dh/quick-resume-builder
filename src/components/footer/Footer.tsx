@@ -5,14 +5,16 @@ type SectionKey = 'templates' | 'editor' | 'privacy' | 'questions';
 
 export default function Footer({
   onNavigate,
+  onScrollTop,
 }: {
   onNavigate: (section: SectionKey) => void;
+  onScrollTop: () => void;
 }) {
   return (
     <footer className='border-t border-line bg-surface/50'>
       <div className='shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]'>
         <div className='max-w-xs'>
-          <Logo href='/' />
+          <Logo onClick={onScrollTop} />
           <p className='mt-3 text-[12.5px] leading-[1.65] text-ink-soft'>
             A resume builder that runs in your browser. Free, open source and quiet about
             it.

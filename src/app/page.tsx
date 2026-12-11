@@ -386,7 +386,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <Footer onNavigate={scrollToSection} />
+      <Footer onNavigate={scrollToSection} onScrollTop={scrollToTop} />
     </div>
   );
 }
